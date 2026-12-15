@@ -43,9 +43,9 @@ def home():
 
 @app.post("/")
 def compose():
-    recipient = (request.form.get("recipient") or "").strip()
-    sender = (request.form.get("sender") or "").strip()
-    note = request.form.get("note") or ""
+    recipient = str(request.form.get("recipient") or "").strip()
+    sender = str(request.form.get("sender") or "").strip()
+    note = str(request.form.get("note") or "")
     if not recipient or not sender or not note.strip():
         return render_template(
             "home.html",
